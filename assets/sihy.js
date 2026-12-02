@@ -168,4 +168,13 @@ $$('[data-booking]').forEach(function(a){a.addEventListener('click',function(e){
 badge();
 })();
 
-(function(){var t=Date.now();document.querySelectorAll("[data-show]").forEach(function(e){if(t>=new Date(e.getAttribute("data-show")+"T00:00:00+07:00").getTime())e.hidden=false});document.querySelectorAll(".posts[data-max]").forEach(function(box){var n=+box.getAttribute("data-max"),c=0;[].forEach.call(box.children,function(e){if(e.hasAttribute("data-show")&&e.hidden)return;c++;e.hidden=c>n})})})();
+(function(){var t=Date.now();document.querySelectorAll("[data-show]").forEach(function(e){if(t>=new Date(e.getAttribute("data-show")+"T00:00:00+07:00").getTime())e.hidden=false});document.querySelectorAll(".posts[data-max]").forEach(function(box){var n=+box.getAttribute("data-max"),c=0;[].forEach.call(box.children,function(e){if(e.hasAttribute("data-show")&&e.hidden)return;c++;e.hidden=c>n})})
+/* Sản phẩm có nhiều loại giá (ví dụ Cận đơn / Cận loạn): đổi mã sản phẩm khi chọn loại */
+;(function(){var box=document.querySelector('[data-variants]');if(!box)return;var P=window.SIHY_P||{};function vnd(n){return n.toLocaleString('vi-VN')+'đ'}function unit(p){return p.c!=='Phụ kiện'?'<small class="unit">/1 chiếc</small>':''}var pd=box.closest('[data-pd]')||document;
+ function set(b){box.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});var id=b.dataset.v,p=P[id];if(!p)return;
+  pd.querySelectorAll('[data-add]').forEach(function(x){x.setAttribute('data-add',id)});var f=pd.querySelector('form.oform');if(f)f.dataset.id=id;
+  var pr=pd.querySelector('.pi .price b');if(pr)pr.innerHTML=vnd(p.p)+unit(p);
+  var h=(b.dataset.hint||'').split('|'),l=pd.querySelector('#pd-dol'),r=pd.querySelector('#pd-dor');if(l&&h[0])l.placeholder=h[0];if(r&&h[1])r.placeholder=h[1]}
+ box.querySelectorAll('button').forEach(function(b){var p=P[b.dataset.v],e=b.querySelector('[data-vp]');if(p&&e)e.textContent=vnd(p.p);b.addEventListener('click',function(){set(b)})});
+ set(box.querySelector('button.on')||box.querySelector('button'))})();
+})();

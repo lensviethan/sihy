@@ -345,3 +345,7 @@ input[readonly],select:disabled{opacity:.7}
 .ft .logo .l2{fill:#fff}
 
 .price b .unit,.unit{font-size:.6em;font-weight:500;color:var(--ink-2);margin-left:2px;white-space:nowrap}
+
+.variants{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}.variants>span{width:100%;font-size:13px;color:var(--ink-2)}
+.variants button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:140px;padding:10px 14px;border:1.5px solid var(--line,#dfe2e8);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.variants button em{font-style:normal;font-size:13px;color:var(--ink-2)}.variants button.on{border-color:var(--ink,#18202c);box-shadow:0 0 0 1px var(--ink,#18202c)}
