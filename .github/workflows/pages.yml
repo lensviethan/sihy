@@ -21,6 +21,7 @@ jobs:
       - name: Đồng bộ giá, mô tả sản phẩm từ assets/data.js (trang quản trị) ra các trang
         run: |
           python3 tools/dong_bo_gia.py .
+          python3 tools/sap_xep_san_pham.py .
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898+github-actions[bot]@users.noreply.github.com"
