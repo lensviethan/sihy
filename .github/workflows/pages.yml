@@ -4,7 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 concurrency:
@@ -18,6 +18,16 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Đồng bộ giá, mô tả sản phẩm từ assets/data.js (trang quản trị) ra các trang
+        run: |
+          python3 tools/dong_bo_gia.py .
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+            git add -A '*.html'
+            git commit -m "Tự đồng bộ giá/mô tả sản phẩm ra các trang"
+            git push
+          fi
       - uses: actions/cache@v4
         with:
           path: images
