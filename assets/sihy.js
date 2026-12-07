@@ -181,3 +181,19 @@ badge();
 
 (function(){var t=Date.now();document.querySelectorAll("[data-show]").forEach(function(e){if(t>=new Date(e.getAttribute("data-show")+"T00:00:00+07:00").getTime())e.hidden=false});document.querySelectorAll(".posts[data-max]").forEach(function(box){var n=+box.getAttribute("data-max"),c=0;[].forEach.call(box.children,function(e){if(e.hasAttribute("data-show")&&e.hidden)return;c++;e.hidden=c>n})})
 })();
+/* Nút chuyển ngôn ngữ VI / EN / KO (dịch tự động bằng Google Dịch) */
+;(function(){var act=document.querySelector('.hd-act');if(!act)return;
+ var LS=[['vi','VI','Tiếng Việt'],['en','EN','English'],['ko','KO','한국어']];
+ function cur(){var m=document.cookie.match(/(?:^|;\s*)googtrans=\/vi\/([a-z-]+)/i);return m?m[1].toLowerCase():'vi'}
+ function setCookie(v){var h=location.hostname,d=h.split('.').slice(-2).join('.'),exp=v?'':';expires=Thu, 01 Jan 1970 00:00:00 GMT',val=v?'/vi/'+v:'';
+  ['', ';domain='+h, ';domain=.'+h, ';domain=.'+d].forEach(function(x){document.cookie='googtrans='+val+';path=/'+x+exp})}
+ var c=cur(),box=document.createElement('div');box.className='lang notranslate';box.setAttribute('translate','no');box.setAttribute('role','group');box.setAttribute('aria-label','Ngôn ngữ / Language');
+ box.innerHTML=LS.map(function(l){return'<button type="button" data-lang="'+l[0]+'" title="'+l[2]+'"'+(l[0]===c?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+l[1]+'</button>'}).join('');
+ act.insertBefore(box,act.firstChild);
+ box.addEventListener('click',function(e){var b=e.target.closest('[data-lang]');if(!b)return;var l=b.dataset.lang;if(l===cur())return;setCookie(l==='vi'?null:l);location.reload()});
+ document.querySelectorAll('.logo,.price,.pv,[data-variants] em').forEach(function(x){x.classList.add('notranslate')});
+ if(c!=='vi'){document.documentElement.lang=c;var g=document.createElement('div');g.id='google_translate_element';g.style.display='none';document.body.appendChild(g);
+  window.sihyGT=function(){new google.translate.TranslateElement({pageLanguage:'vi',includedLanguages:'vi,en,ko',autoDisplay:false},'google_translate_element')};
+  var sc=document.createElement('script');sc.src='https://translate.google.com/translate_a/element.js?cb=sihyGT';sc.async=true;document.head.appendChild(sc)}
+})();
+
