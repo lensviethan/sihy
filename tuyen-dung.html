@@ -97,13 +97,13 @@
 <details><summary>Thu nhập như thế nào?</summary><p>Lương theo giờ từ 20.000 đến 35.000đ, cộng thêm 5% trên doanh số bạn chốt được.</p></details>
 <details><summary>Giờ làm ra sao?</summary><p>Làm theo ca trong khung giờ mở cửa 08:00 – 22:00, phù hợp sinh viên và người làm bán thời gian.</p></details></section>
 <div class="eye-cta"><div><b>Đo thị lực miễn phí tại SIHY Lens</b><span>Ghé cửa hàng để trải nghiệm trước khi đi làm, đo mắt hoàn toàn miễn phí.</span></div><a class="btn o" href="do-kiem-tra-thi-luc-mat.html" data-booking>Đặt lịch đo mắt</a></div>
-<section class="apply" id="ung-tuyen"><div><h2>Đăng ký ứng tuyển</h2><p>Điền thông tin và bấm gửi qua Zalo hoặc email. SIHY sẽ liên hệ lại để hẹn lịch phỏng vấn.</p>
+<section class="apply" id="ung-tuyen"><div><h2>Đăng ký ứng tuyển</h2><p>Điền thông tin và bấm "Gửi đăng ký". SIHY sẽ gọi hoặc nhắn Zalo cho bạn để hẹn lịch phỏng vấn.</p>
 <dl><dt>Zalo tuyển dụng</dt><dd><a href="https://zalo.me/0868190002" target="_blank" rel="noopener">0868 190 002</a></dd><dt>Email</dt><dd><a href="mailto:tuyendung.sihyjsc@gmail.com">tuyendung.sihyjsc@gmail.com</a></dd><dt>Cửa hàng</dt><dd>111 Trần Khắc Chân, Phường Tân Định, Quận 1, TPHCM</dd><dt>Giờ mở cửa</dt><dd>08:00 – 22:00 mỗi ngày</dd></dl></div>
 <form id="td-form"><div class="two"><input id="td-ten" placeholder="Họ tên" required autocomplete="name"><input id="td-sdt" placeholder="Số điện thoại" required inputmode="tel" pattern="[0-9 +]{9,13}" autocomplete="tel"></div>
 <div class="two"><select id="td-vt" required><option>Nhân viên bán hàng tại cửa hàng</option></select><select id="td-ca"><option value="">Ca mong muốn</option><option>Ca sáng</option><option>Ca chiều</option><option>Ca tối</option><option>Linh hoạt</option></select></div>
 <input id="td-ns" placeholder="Năm sinh, khu vực đang ở (ví dụ: 2003, Quận 3)">
 <textarea id="td-gt" rows="3" placeholder="Giới thiệu ngắn: kinh nghiệm, thời gian có thể làm…"></textarea>
-<div class="btns"><button class="btn" type="submit" data-to="zalo">Gửi qua Zalo</button><button class="btn o" type="submit" data-to="mail">Gửi qua Email</button></div>
+<button class="btn" type="submit" id="td-btn">Gửi đăng ký</button><p class="note">Hoặc nhắn thẳng Zalo <a href="https://zalo.me/0868190002" target="_blank" rel="noopener">0868 190 002</a> / email <a href="mailto:tuyendung.sihyjsc@gmail.com">tuyendung.sihyjsc@gmail.com</a>.</p>
 <p class="note">SIHY không thu phí tuyển dụng dưới bất kỳ hình thức nào.</p>
 <div class="ok" id="td-ok" hidden></div></form></section>
 </main><footer class="ft"><div class="w"><div class="cols">
@@ -136,13 +136,18 @@
 </form></div></div></div>
 <div class="qv" id="qv" hidden><div class="pn" role="dialog" aria-label="Chi tiết sản phẩm"><button class="icon-btn qv-x" data-close aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="qv-body"></div></div></div>
 <script src="assets/data.js?v=9"></script><script src="assets/sihy.js?v=10"></script>
-<script>(function(){var f=document.getElementById('td-form');if(!f)return;var by=null;
-document.querySelectorAll('[data-job]').forEach(function(a){a.addEventListener('click',function(){var s=document.getElementById('td-vt');s.value=a.getAttribute('data-job');var c=document.getElementById('td-ca');})});
-f.querySelectorAll('button[type=submit]').forEach(function(b){b.addEventListener('click',function(){by=b.getAttribute('data-to')})});
-f.addEventListener('submit',function(e){e.preventDefault();var g=function(i){return document.getElementById(i).value.trim()};
-var t='ỨNG TUYỂN SIHY LENS\nVị trí: '+g('td-vt')+(g('td-ca')?' ('+g('td-ca')+')':'')+'\nHọ tên: '+g('td-ten')+'\nSĐT: '+g('td-sdt')+(g('td-ns')?'\nNăm sinh/khu vực: '+g('td-ns'):'')+(g('td-gt')?'\nGiới thiệu: '+g('td-gt'):'');
-var ok=document.getElementById('td-ok');
-if(by==='mail'){location.href='mailto:tuyendung.sihyjsc@gmail.com?subject='+encodeURIComponent('Ứng tuyển '+g('td-vt')+' – '+g('td-ten'))+'&body='+encodeURIComponent(t);ok.textContent='Đã mở ứng dụng email với nội dung soạn sẵn. Bạn đính kèm CV (nếu có) rồi bấm gửi nhé.'}
-else{try{navigator.clipboard&&navigator.clipboard.writeText(t)}catch(_){};window.open('https://zalo.me/0868190002','_blank','noopener');ok.textContent='Đã sao chép nội dung ứng tuyển. Trong Zalo, bạn dán (Paste) vào khung chat và gửi cho SIHY nhé.'}
-ok.hidden=false})})();</script>
+<script>(function(){var f=document.getElementById('td-form');if(!f)return;
+var g=function(i){return document.getElementById(i).value.trim()},btn=document.getElementById('td-btn'),ok=document.getElementById('td-ok');
+f.addEventListener('submit',function(e){e.preventDefault();if(f._busy)return;
+var s=document.getElementById('td-sdt');s.value=s.value.replace(/[\s.+-]/g,'').replace(/^84/,'0');
+if(!f.reportValidity())return;f._busy=true;btn.disabled=true;btn.textContent='Đang gửi…';
+var body={_subject:'Ứng tuyển SIHY – '+g('td-vt')+' – '+g('td-ten')+' – '+g('td-sdt'),_template:'box',_captcha:'false',_cc:'tuyendung.sihyjsc@gmail.com',
+'Loại':'ĐĂNG KÝ TUYỂN DỤNG','Vị trí':g('td-vt'),'Ca mong muốn':g('td-ca')||'(không chọn)','Họ tên':g('td-ten'),'Số điện thoại':g('td-sdt'),'Năm sinh, khu vực':g('td-ns')||'(trống)','Giới thiệu':g('td-gt')||'(trống)','Trang':location.href};
+var SHEET='https://script.google.com/macros/s/AKfycbxm9EU6fHqEwIu0l_nAfRKzkU2JyvI8ZiXQKoZwxkqFT-6rdMxxD-Ut1APvzyBee9HfHQ/exec';
+fetch(SHEET,{method:'POST',body:JSON.stringify({loai:'tuyendung',ten:g('td-ten'),sdt:g('td-sdt'),vt:g('td-vt'),ca:g('td-ca'),ns:g('td-ns'),gt:g('td-gt'),trang:location.href})}).then(function(r){return r.json()}).then(function(j){return !!(j&&j.ok)}).catch(function(){return false})
+.then(function(done){if(done)return true;return fetch('https://formsubmit.co/ajax/infor.sihy@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)})
+.then(function(r){return r.json().catch(function(){return{}}).then(function(j){return r.ok&&String(j.success)!=='false'})}).catch(function(){return false})})
+.then(function(good){ok.hidden=false;
+if(good){btn.textContent='Đã gửi đăng ký';ok.innerHTML='<b>Đã nhận đăng ký của '+g('td-ten').replace(/[<>&]/g,'')+'!</b> SIHY sẽ liên hệ số '+g('td-sdt')+' để hẹn lịch phỏng vấn.';f.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=true})}
+else{f._busy=false;btn.disabled=false;btn.textContent='Gửi lại';ok.innerHTML='Chưa gửi được. Bạn thử lại, hoặc nhắn Zalo <a href="https://zalo.me/0868190002" target="_blank" rel="noopener">0868 190 002</a> giúp SIHY nhé.'}})})})();</script>
 </body></html>
